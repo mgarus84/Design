@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generator Portfolio DT — Kurs Design Thinking, UŚ</title>
+<style>
+  /* ============================================ */
+  /* GENERATOR PORTFOLIO — STYLE APLIKACJI         */
+  /* Maria · kurs DT · Uniwersytet Śląski          */
+  /* ============================================ */
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Calibri', 'Segoe UI', sans-serif;
+    color: #1B2A4A;
+    background: #FAFAF7;
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+
+  /* Nagłówek aplikacji */
+  header.app-header { margin-bottom: 24px; }
+  header.app-header h1 {
+    font-family: 'Georgia', serif;
+    font-size: 28px;
+    color: #1B2A4A;
+    margin-bottom: 4px;
+  }
+  header.app-header p {
+    font-size: 14px;
+    color: #6B7280;
+    font-style: italic;
+  }
+  header.app-header code {
+    background: #FFF8E7;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 13px;
+  }
+
+  /* Pasek z tabami i przyciskiem Pobierz */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 10px 20px;
+    border: none;
+    background: #E5E5E0;
+    color: #1B2A4A;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .tab.active {
+    background: #1B2A4A;
+    color: white;
+  }
+  .download-btn {
+    padding: 10px 24px;
+    border: none;
+    background: #1F7A4E;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: auto;
+    font-family: inherit;
+  }
+  .download-btn:hover { background: #15633D; }
+
+  /* Kontener treści — formularz lub podgląd */
+  .content {
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #E5E5E0;
+    padding: 28px;
+  }
+  .content.preview {
+    padding: 0;
+    overflow: hidden;
+  }
+  .content.preview iframe {
+    width: 100%;
+    height: 80vh;
+    border: none;
+    display: block;
+  }
+
+  /* Sekcje formularza — każda w innym kolorze */
+  .section { margin-bottom: 28px; }
+  .section h3 {
+    font-family: 'Georgia', serif;
+    font-size: 18px;
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid;
+  }
+  .section.kim-jestes h3 { color: #6B3FA0; border-color: #6B3FA0; }
+  .section.o-mnie h3 { color: #E8540A; border-color: #E8540A; }
+  .section.kompetencje h3 { color: #1B2A4A; border-color: #1B2A4A; }
+  .section.projekt h3 { color: #0E7C7B; border-color: #0E7C7B; }
+  .section.persona h3 { color: #1A6EA8; border-color: #1A6EA8; }
+  .section.problem h3 { color: #C9A227; border-color: #C9A227; }
+  .section.mockup h3 { color: #1F7A4E; border-color: #1F7A4E; }
+  .section.proces h3 { color: #4A7C7A; border-color: #4A7C7A; }
+  .section.refleksja h3 { color: #8B2C42; border-color: #8B2C42; }
+
+  /* Checkboxy kompetencji (siatka) */
+  .kompetencje-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .kompetencje-grid label {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    background: #F8F8F5;
+    border: 1px solid #D4D2CD;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 13px;
+    color: #1B2A4A;
+    transition: background 0.2s;
+  }
+  .kompetencje-grid label:hover { background: #FFF8E7; }
+  .kompetencje-grid input[type="checkbox"] {
+    margin-right: 10px;
+    cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    .kompetencje-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Ostrzeżenie w sekcji Persona (RODO) */
+  .alert {
+    background: #FCEAE0;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #B33D00;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* Pola formularza */
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1B2A4A;
+    margin-bottom: 6px;
+  }
+  .field .required { color: #E8540A; }
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #D4D2CD;
+    border-radius: 4px;
+    font-family: inherit;
+    color: #1B2A4A;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: #1B2A4A;
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  /* Upload mockupu */
+  .file-button {
+    padding: 14px 24px;
+    background: white;
+    border: 2px dashed #1F7A4E;
+    color: #1F7A4E;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-family: inherit;
+  }
+  .file-button:hover { background: #F0F7F2; }
+  .file-preview {
+    display: none;
+    max-width: 100%;
+    max-height: 200px;
+    margin-top: 12px;
+    border-radius: 4px;
+    border: 1px solid #E5E5E0;
+  }
+
+  /* Stopka aplikacji */
+  footer.app-footer {
+    margin-top: 24px;
+    padding: 16px;
+    background: #1B2A4A;
+    color: white;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  footer.app-footer strong { color: #C9A227; }
+
+  /* Komunikat zamknięcia narzędzia (po deadline) */
+  .closed-overlay {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .closed-card {
+    max-width: 480px;
+    text-align: center;
+    padding: 50px 40px;
+    background: white;
+    border-radius: 8px;
+    border-top: 6px solid #C9A227;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+  }
+  .closed-card .icon {
+    font-size: 56px;
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+  .closed-card h1 {
+    font-family: 'Georgia', serif;
+    font-size: 28px;
+    color: #1B2A4A;
+    margin-bottom: 16px;
+  }
+  .closed-card p {
+    font-size: 15px;
+    margin-bottom: 14px;
+    line-height: 1.6;
+    color: #1B2A4A;
+  }
+  .closed-card .deadline {
+    color: #E8540A;
+    font-weight: 600;
+  }
+  .closed-card .small {
+    font-size: 12px;
+    color: #6B7280;
+    margin-top: 24px;
+    font-style: italic;
+  }
+
+  /* Responsywność — mobile */
+  @media (max-width: 600px) {
+    body { padding: 12px; }
+    .download-btn { margin-left: 0; width: 100%; }
+    .tabs { flex-direction: column; align-items: stretch; }
+    .tab { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== KOMUNIKAT ZAMKNIĘCIA (pokazuje się po deadline) ====== -->
+<div id="closed-message" class="closed-overlay" style="display:none">
+  <div class="closed-card">
+    <div class="icon">⏱</div>
+    <h1>Termin minął</h1>
+    <p>Narzędzie do generowania portfolio było aktywne <span class="deadline">do 18 maja 2026</span>.</p>
+    <p>Jeśli pilnie potrzebujesz dostępu, napisz do prowadzącej przez MS Teams.</p>
+    <p class="small">Kurs Design Thinking · Uniwersytet Śląski · 2026</p>
+  </div>
+</div>
+
+<!-- ====== APLIKACJA (aktywna przed deadline) ====== -->
+<div class="wrap" id="app">
+
+  <!-- NAGŁÓWEK APLIKACJI -->
+  <header class="app-header">
+    <h1>Generator Portfolio DT</h1>
+    <p>Wypełnij pola → zobacz podgląd → pobierz <code>index.html</code> → wgraj na GitHub Pages</p>
+  </header>
+
+  <!-- TABS + PRZYCISK POBIERZ -->
+  <div class="tabs">
+    <button class="tab active" id="tab-formularz" onclick="showTab('formularz')">1. Formularz</button>
+    <button class="tab" id="tab-podglad" onclick="showTab('podglad')">2. Podgląd</button>
+    <button class="download-btn" onclick="downloadHTML()">⬇ Pobierz index.html</button>
+  </div>
+
+  <!-- ====== FORMULARZ ====== -->
+  <div class="content" id="content-formularz">
+
+    <!-- SEKCJA 1: KIM JESTEŚ -->
+    <div class="section kim-jestes">
+      <h3>KIM JESTEŚ</h3>
+      <div class="field">
+        <label>Twoje imię i nazwisko <span class="required">*</span></label>
+        <input type="text" placeholder="np. Ola Nowak" oninput="updateData('imie', this.value)">
+      </div>
+      <div class="field">
+        <label>Kierunek + uczelnia</label>
+        <input type="text" value="socjologia, Uniwersytet Śląski" oninput="updateData('kierunek', this.value)">
+      </div>
+      <div class="field">
+        <label>Email kontaktowy (opcjonalnie)</label>
+        <input type="email" placeholder="np. ola@us.edu.pl" oninput="updateData('email', this.value)">
+      </div>
+    </div>
+
+    <!-- SEKCJA 1.5: O MNIE (rekrutacyjne) -->
+    <div class="section o-mnie">
+      <h3>O MNIE (opcjonalnie — sekcja rekrutacyjna)</h3>
+      <div class="field">
+        <label>Krótki opis o Tobie (1-2 paragrafy, kim jesteś, co Cię ciekawi)</label>
+        <textarea rows="4" placeholder="np. Studentka II semestru socjologii UŚ. Interesuje mnie badanie zachowań społecznych w środowiskach cyfrowych, szczególnie pokolenia Z w pracy hybrydowej. Wcześniej działałam w Studenckim Kole Naukowym Socjologii, gdzie współorganizowałam panele dyskusyjne o samotności młodych dorosłych. Chcę projektować rozwiązania, które rzeczywiście odpowiadają na ludzkie potrzeby — nie tylko wyglądają dobrze na slajdach." oninput="updateData('oMnie', this.value)"></textarea>
+      </div>
+    </div>
+
+    <!-- SEKCJA 1.6: KOMPETENCJE (rekrutacyjne) -->
+    <div class="section kompetencje">
+      <h3>KOMPETENCJE (opcjonalnie — co umiesz po kursie)</h3>
+      <div class="field">
+        <label>Zaznacz, które kompetencje czujesz, że opanowałeś/aś po 5 dniach:</label>
+        <div class="kompetencje-grid">
+          <label><input type="checkbox" onchange="toggleKompetencja('Wywiady pogłębione (IDI)', this.checked)"> Wywiady pogłębione (IDI)</label>
+          <label><input type="checkbox" onchange="toggleKompetencja('Tworzenie persony szkicowej', this.checked)"> Tworzenie persony szkicowej</label>
+          <label><input type="checkbox" onchange="toggleKompetencja('Definiowanie problemu (HMW)', this.checked)"> Definiowanie problemu (HMW)</label>
+          <label><input type="checkbox" onchange="toggleKompetencja('Mapowanie Customer Journey', this.checked)"> Mapowanie Customer Journey</label>
+          <label><input type="checkbox" onchange="toggleKompetencja('Prototyp papierowy / fizyczny', this.checked)"> Prototyp papierowy / fizyczny</label>
+          <label><input type="checkbox" onchange="toggleKompetencja('Promptowanie i praca z AI', this.checked)"> Promptowanie i praca z AI</label>
+          <label><input type="checkbox" onchange="toggleKompetencja('Pitch i prezentacja koncepcji', this.checked)"> Pitch i prezentacja koncepcji</label>
+          <label><input type="checkbox" onchange="toggleKompetencja('Praca w zespole pod presją czasu', this.checked)"> Praca w zespole pod presją czasu</label>
+          <label><input type="checkbox" onchange="toggleKompetencja('Krytyczne myślenie metodologiczne', this.checked)"> Krytyczne myślenie metodologiczne</label>
+          <label><input type="checkbox" onchange="toggleKompetencja('Refleksyjność i samokrytyka', this.checked)"> Refleksyjność i samokrytyka</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEKCJA 2: TWÓJ PROJEKT -->
+    <div class="section projekt">
+      <h3>TWÓJ PROJEKT (z Planu Koncepcji)</h3>
+      <div class="field">
+        <label>Tytuł projektu — pole 1 NAZWA <span class="required">*</span></label>
+        <input type="text" placeholder="np. MówPo" oninput="updateData('tytul', this.value)">
+      </div>
+      <div class="field">
+        <label>Zdanie klucz — pole 2 (1 zdanie o projekcie)</label>
+        <input type="text" placeholder="np. Apka, która łapie Cię w momencie motywacji do nauki angielskiego." oninput="updateData('zdanieKlucz', this.value)">
+      </div>
+    </div>
+
+    <!-- SEKCJA 3: PERSONA -->
+    <div class="section persona">
+      <h3>PERSONA</h3>
+      <div class="alert">
+        ⚠ Persona MUSI być wymyślona. Nie używaj imion realnych osób z wywiadów (D2).
+      </div>
+      <div class="field">
+        <label>Opis persony — kim jest, kontekst sytuacyjny</label>
+        <textarea rows="4" placeholder="np. Ola, 25, marketingowiec w warszawskim startupie. Po rocznej rozmowie szef powiedział, że angielski wymaga pracy. Próbowała 3 razy, zawsze rzucała po 2 tygodniach." oninput="updateData('persona', this.value)"></textarea>
+      </div>
+      <div class="field">
+        <label>Cytat persony (jej słowa)</label>
+        <input type="text" placeholder="np. Zaczynałam już 3 razy. Ale 20 min wytrzymam." oninput="updateData('cytat', this.value)">
+      </div>
+    </div>
+
+    <!-- SEKCJA 4: PROBLEM + ROZWIĄZANIE -->
+    <div class="section problem">
+      <h3>PROBLEM + ROZWIĄZANIE</h3>
+      <div class="field">
+        <label>Problem — najbardziej bolesny moment z Customer Journey</label>
+        <textarea rows="4" placeholder="np. Etap UŻYWA: w pociągu rano nie może ćwiczyć konwersacji, bo nie będzie gadać do telefonu wśród ludzi. Apka się rozsypuje w momencie, gdy ma czas i motywację." oninput="updateData('problem', this.value)"></textarea>
+      </div>
+      <div class="field">
+        <label>Rozwiązanie — opis Twojej interwencji</label>
+        <textarea rows="4" placeholder="np. Plakat zapraszający do pokoju cichej praktyki obok kuchni firmowej. Pokój dostępny przez QR code dla pracowników z apką. 15 minut cichej rozmowy z AI — bez słuchawek wśród ludzi." oninput="updateData('rozwiazanie', this.value)"></textarea>
+      </div>
+    </div>
+
+    <!-- SEKCJA 5: PROTOTYP (mockup AI + papierowy + link cyfrowy) -->
+    <div class="section mockup">
+      <h3>PROTOTYP — wizualizacja i wersja live</h3>
+
+      <!-- 5a: Mockup AI -->
+      <div class="field">
+        <label>Mockup z AI (PNG/JPG, max 2 MB) — Twoja wizualizacja z D5</label>
+        <input type="file" id="mockup-input" accept="image/*" style="display:none" onchange="handleFile(event, 'mockupBase64', 'mockup-button', 'mockup-preview')">
+        <button class="file-button" id="mockup-button" onclick="document.getElementById('mockup-input').click()">
+          + Wybierz plik mockupu AI
+        </button>
+        <img id="mockup-preview" class="file-preview" alt="Podgląd mockupu AI">
+      </div>
+
+      <!-- 5b: Prototyp papierowy -->
+      <div class="field">
+        <label>Zdjęcie prototypu papierowego (PNG/JPG, max 2 MB) — opcjonalnie, z D4</label>
+        <input type="file" id="paper-input" accept="image/*" style="display:none" onchange="handleFile(event, 'paperBase64', 'paper-button', 'paper-preview')">
+        <button class="file-button" id="paper-button" onclick="document.getElementById('paper-input').click()">
+          + Wybierz zdjęcie prototypu papierowego
+        </button>
+        <img id="paper-preview" class="file-preview" alt="Podgląd prototypu papierowego">
+      </div>
+
+      <!-- 5c: Link do live wersji -->
+      <div class="field">
+        <label>Link do prototypu cyfrowego (aplikacja / landing page) — opcjonalnie</label>
+        <input type="url" placeholder="np. https://moja-apka-mowpo.lovable.app" oninput="updateData('liveUrl', this.value)">
+      </div>
+      <div class="field">
+        <label>Etykieta linku (jak go nazwać)</label>
+        <input type="text" placeholder="np. Aplikacja MówPo — wersja live" oninput="updateData('liveLabel', this.value)">
+      </div>
+
+    </div>
+
+    <!-- SEKCJA 5.5: PROCES (rekrutacyjne) -->
+    <div class="section proces">
+      <h3>MÓJ PROCES (opcjonalnie — jak pracowałam/em przez 5 dni)</h3>
+      <div class="field">
+        <label>Krótki opis Twojego procesu (struktura: badanie → problem → koncept → prototyp → pitch)</label>
+        <textarea rows="6" placeholder="np. DZIEŃ 1-2: Badanie. Rozmawialiśmy z 8 osobami pracującymi hybrydowo — pytania o samotność, o motywację do nauki. Persona powstała z wywiadów, nie z głowy.
+
+DZIEŃ 3: Definicja problemu. Z 25 cytatów wyłoniliśmy HMW: „Jak pomóc Marcie wytrzymać ćwiczenie konwersacji wtedy, gdy MA czas i motywację, a otoczenie nie pozwala mówić głośno?"
+
+DZIEŃ 4: Customer Journey + prototyp papierowy. Zbudowaliśmy plakat zapraszający do „pokoju cichej praktyki".
+
+DZIEŃ 5: AI polering + pitch finałowy. Mockup w Microsoft Designer, prezentacja 4-minutowa." oninput="updateData('proces', this.value)"></textarea>
+      </div>
+    </div>
+
+    <!-- SEKCJA 6: REFLEKSJA -->
+    <div class="section refleksja">
+      <h3>CZEGO SIĘ NAUCZYŁAM/EM</h3>
+      <div class="field">
+        <label>Rzecz 1</label>
+        <input type="text" placeholder="np. Persona to nie znajomy z roku, do którego musimy dojść przez wywiady." oninput="updateData('cziI', this.value)">
+      </div>
+      <div class="field">
+        <label>Rzecz 2</label>
+        <input type="text" placeholder="np. Rozwiązanie nie zawsze jest cyfrowe — czasem plakat w konkretnym miejscu robi większą zmianę niż apka." oninput="updateData('cziII', this.value)">
+      </div>
+      <div class="field">
+        <label>Rzecz 3</label>
+        <input type="text" placeholder="np. AI nie projektuje za nas — pomaga pokazać to, co my już zaprojektowaliśmy na papierze." oninput="updateData('cziIII', this.value)">
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ====== PODGLĄD ====== -->
+  <div class="content preview" id="content-podglad" style="display:none">
+    <iframe id="preview-frame" title="Podgląd portfolio"></iframe>
+  </div>
+
+  <!-- STOPKA APLIKACJI -->
+  <footer class="app-footer">
+    <strong>JAK UŻYĆ:</strong> Wypełnij formularz → kliknij "Podgląd" by zobaczyć stronę → kliknij "Pobierz index.html" → wgraj plik do swojego repo na GitHub Pages (slajdy 28–29 z kursu).
+  </footer>
+
+</div>
+
+<script>
+// ============================================
+// GENERATOR PORTFOLIO — LOGIKA APLIKACJI
+// Maria · kurs DT · Uniwersytet Śląski
+// ============================================
+
+// ============================================
+// KONFIGURACJA — DATA ZAMKNIĘCIA NARZĘDZIA
+// Zmień datę, jeśli chcesz wydłużyć dostęp.
+// Format: 'YYYY-MM-DDTHH:MM:SS'
+// ============================================
+const DEADLINE = new Date('2026-05-18T23:59:59');
+
+// === SPRAWDZENIE CZY NARZĘDZIE JEST AKTYWNE ===
+// Wywoływane natychmiast po załadowaniu skryptu.
+// Po deadline ukrywamy aplikację i pokazujemy komunikat.
+(function checkAccess() {
+  const now = new Date();
+  if (now > DEADLINE) {
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('closed-message').style.display = 'flex';
+    document.body.style.padding = '0';
+  }
+})();
+
+// === STAN APLIKACJI (wszystkie dane formularza) ===
+const state = {
+  imie: '',
+  kierunek: 'socjologia, Uniwersytet Śląski',
+  email: '',
+  oMnie: '',
+  kompetencje: [],
+  tytul: '',
+  zdanieKlucz: '',
+  persona: '',
+  cytat: '',
+  problem: '',
+  rozwiazanie: '',
+  proces: '',
+  cziI: '',
+  cziII: '',
+  cziIII: '',
+  mockupBase64: '',
+  paperBase64: '',
+  liveUrl: '',
+  liveLabel: ''
+};
+
+// === AKTUALIZACJA POLA STANU ===
+function updateData(key, value) {
+  state[key] = value;
+}
+
+// === OBSŁUGA CHECKBOXÓW KOMPETENCJI ===
+// Dodaje lub usuwa kompetencję z tablicy state.kompetencje
+function toggleKompetencja(name, checked) {
+  if (checked) {
+    if (!state.kompetencje.includes(name)) {
+      state.kompetencje.push(name);
+    }
+  } else {
+    state.kompetencje = state.kompetencje.filter(k => k !== name);
+  }
+}
+
+// === PRZEŁĄCZANIE TABÓW (Formularz / Podgląd) ===
+function showTab(tabName) {
+  document.getElementById('content-formularz').style.display = (tabName === 'formularz') ? 'block' : 'none';
+  document.getElementById('content-podglad').style.display = (tabName === 'podglad') ? 'block' : 'none';
+  document.getElementById('tab-formularz').classList.toggle('active', tabName === 'formularz');
+  document.getElementById('tab-podglad').classList.toggle('active', tabName === 'podglad');
+
+  // Gdy użytkownik klika Podgląd — odświeżamy iframe z aktualnym stanem
+  if (tabName === 'podglad') {
+    document.getElementById('preview-frame').srcdoc = generateHTML();
+  }
+}
+
+// === OBSŁUGA UPLOADU OBRAZU (base64) ===
+// Generyczna funkcja — obsługuje mockup AI ORAZ prototyp papierowy.
+// Parametry: stateKey (klucz w state), buttonId, previewId
+function handleFile(event, stateKey, buttonId, previewId) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  // Walidacja typu
+  if (!file.type.startsWith('image/')) {
+    alert('Wybierz plik PNG lub JPG.');
+    return;
+  }
+
+  // Walidacja rozmiaru (max 2 MB)
+  if (file.size > 2 * 1024 * 1024) {
+    alert('Plik za duży. Maksimum 2 MB. Zmniejsz obraz w Canvie lub Photopea.');
+    return;
+  }
+
+  // Wczytanie pliku jako base64
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    state[stateKey] = e.target.result;
+
+    // Pokazanie podglądu w aplikacji
+    const preview = document.getElementById(previewId);
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+
+    // Zmiana napisu na przycisku
+    document.getElementById(buttonId).textContent = '✓ Wgrano — kliknij by zmienić';
+  };
+  reader.readAsDataURL(file);
+}
+
+// === ESCAPING HTML (zabezpieczenie przed wstrzyknięciem) ===
+function safe(s) {
+  return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// === GENEROWANIE HTML PORTFOLIO ===
+// Zwraca kompletny dokument HTML jako string
+function generateHTML() {
+  const cytat = safe(state.cytat);
+
+  // Mockup AI — embed jako base64 lub placeholder
+  const mockupTag = state.mockupBase64
+    ? '<img src="' + state.mockupBase64 + '" alt="Mockup interwencji">'
+    : '<div class="placeholder">Tu pojawi się Twój mockup</div>';
+
+  // Prototyp papierowy — opcjonalny (tylko jeśli wgrany)
+  const paperTag = state.paperBase64
+    ? '<figure><img src="' + state.paperBase64 + '" alt="Prototyp papierowy"><figcaption>Prototyp papierowy z warsztatu</figcaption></figure>'
+    : '';
+
+  // Link do live wersji — opcjonalny
+  const liveLink = state.liveUrl
+    ? '<p class="live-link"><a href="' + safe(state.liveUrl) + '" target="_blank">→ ' + (safe(state.liveLabel) || 'Zobacz prototyp na żywo') + '</a></p>'
+    : '';
+
+  // SEKCJE REKRUTACYJNE — wszystkie opcjonalne
+
+  // O MNIE
+  const oMnieSection = state.oMnie
+    ? '<section>\n  <h2>O mnie</h2>\n  <p>' + safe(state.oMnie).replace(/\n/g, '</p>\n  <p>') + '</p>\n</section>\n\n'
+    : '';
+
+  // KOMPETENCJE (jako chipy)
+  const kompetencjeChips = state.kompetencje.length > 0
+    ? state.kompetencje.map(k => '<span class="chip">' + safe(k) + '</span>').join('\n    ')
+    : '';
+  const kompetencjeSection = state.kompetencje.length > 0
+    ? '<section>\n  <h2>Kompetencje</h2>\n  <div class="chips">\n    ' + kompetencjeChips + '\n  </div>\n</section>\n\n'
+    : '';
+
+  // PROCES
+  const procesSection = state.proces
+    ? '<section>\n  <h2>Mój proces</h2>\n  <p>' + safe(state.proces).replace(/\n/g, '</p>\n  <p>') + '</p>\n</section>\n\n'
+    : '';
+
+  return '<!DOCTYPE html>\n' +
+'<html lang="pl">\n' +
+'<head>\n' +
+'<meta charset="UTF-8">\n' +
+'<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+'<title>' + safe(state.imie) + ' — ' + safe(state.tytul) + '</title>\n' +
+'<style>\n' +
+'  * { box-sizing: border-box; margin: 0; padding: 0; }\n' +
+'  body {\n' +
+'    font-family: Georgia, serif;\n' +
+'    color: #1B2A4A;\n' +
+'    background: #FAFAF7;\n' +
+'    line-height: 1.6;\n' +
+'    padding: 40px 20px;\n' +
+'  }\n' +
+'  .wrap { max-width: 720px; margin: 0 auto; }\n' +
+'  header { padding: 40px 0 50px; border-bottom: 3px solid #C9A227; margin-bottom: 50px; }\n' +
+'  header .tag { font-size: 14px; color: #6B7280; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }\n' +
+'  h1 { font-size: 42px; line-height: 1.15; color: #1B2A4A; margin-bottom: 12px; }\n' +
+'  .subtitle { font-size: 20px; color: #6B7280; font-style: italic; }\n' +
+'  section { margin-bottom: 60px; }\n' +
+'  h2 { font-size: 26px; color: #1B2A4A; margin-bottom: 16px; border-left: 6px solid #C9A227; padding-left: 16px; }\n' +
+'  p { font-size: 17px; margin-bottom: 14px; }\n' +
+'  blockquote {\n' +
+'    border-left: 4px solid #C9A227;\n' +
+'    background: #FFF8E7;\n' +
+'    padding: 18px 24px;\n' +
+'    margin: 20px 0;\n' +
+'    font-style: italic;\n' +
+'    font-size: 18px;\n' +
+'  }\n' +
+'  img { max-width: 100%; height: auto; border-radius: 4px; margin: 20px 0; box-shadow: 0 4px 24px rgba(27,42,74,0.12); }\n' +
+'  figure { margin: 20px 0; }\n' +
+'  figure img { margin-bottom: 8px; }\n' +
+'  figcaption { font-size: 14px; color: #6B7280; font-style: italic; text-align: center; }\n' +
+'  .live-link { margin: 24px 0; padding: 16px; background: #1B2A4A; border-radius: 4px; text-align: center; }\n' +
+'  .live-link a { color: #C9A227; font-weight: bold; text-decoration: none; font-size: 17px; }\n' +
+'  .live-link a:hover { text-decoration: underline; }\n' +
+'  .placeholder { background: #F0EEE8; padding: 80px 20px; text-align: center; color: #999; font-style: italic; border-radius: 4px; }\n' +
+'  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }\n' +
+'  .chip { background: #1B2A4A; color: white; padding: 6px 14px; border-radius: 20px; font-size: 14px; font-family: Calibri, sans-serif; }\n' +
+'  ol { padding-left: 24px; }\n' +
+'  ol li { font-size: 17px; margin-bottom: 12px; padding-left: 8px; }\n' +
+'  footer { border-top: 1px solid #E5E5E0; padding-top: 30px; font-size: 14px; color: #6B7280; }\n' +
+'  footer a { color: #1B2A4A; }\n' +
+'  @media (max-width: 600px) {\n' +
+'    h1 { font-size: 32px; }\n' +
+'    body { padding: 20px 16px; }\n' +
+'  }\n' +
+'</style>\n' +
+'</head>\n' +
+'<body>\n' +
+'<div class="wrap">\n\n' +
+'<header>\n' +
+'  <div class="tag">Portfolio Design Thinking · Uniwersytet Śląski</div>\n' +
+'  <h1>' + (safe(state.imie) || 'Imię Nazwisko') + '</h1>\n' +
+'  <p class="subtitle">' + (safe(state.tytul) || 'Tytuł projektu') + ' — ' + (safe(state.zdanieKlucz) || 'zdanie klucz') + '</p>\n' +
+'</header>\n\n' +
+oMnieSection +
+kompetencjeSection +
+'<section>\n' +
+'  <h2>Dla kogo</h2>\n' +
+'  <p>' + (safe(state.persona) || 'Opis persony...') + '</p>\n' +
+'  ' + (cytat ? '<blockquote>"' + cytat + '"</blockquote>' : '') + '\n' +
+'</section>\n\n' +
+'<section>\n' +
+'  <h2>Problem</h2>\n' +
+'  <p>' + (safe(state.problem) || 'Najbardziej bolesny moment ścieżki klienta...') + '</p>\n' +
+'</section>\n\n' +
+'<section>\n' +
+'  <h2>Rozwiązanie</h2>\n' +
+'  <p>' + (safe(state.rozwiazanie) || 'Opis interwencji...') + '</p>\n' +
+'  ' + mockupTag + '\n' +
+'  ' + paperTag + '\n' +
+'  ' + liveLink + '\n' +
+'</section>\n\n' +
+procesSection +
+'<section>\n' +
+'  <h2>Czego się nauczyłam/em</h2>\n' +
+'  <ol>\n' +
+'    <li>' + (safe(state.cziI) || 'Pierwsza rzecz...') + '</li>\n' +
+'    <li>' + (safe(state.cziII) || 'Druga rzecz...') + '</li>\n' +
+'    <li>' + (safe(state.cziIII) || 'Trzecia rzecz...') + '</li>\n' +
+'  </ol>\n' +
+'</section>\n\n' +
+'<footer>\n' +
+'  <p><strong>' + (safe(state.imie) || 'Imię Nazwisko') + '</strong><br>\n' +
+'  ' + safe(state.kierunek) + '<br>\n' +
+'  ' + (state.email ? '<a href="mailto:' + safe(state.email) + '">' + safe(state.email) + '</a>' : '') + '</p>\n' +
+'  <p style="margin-top: 16px; font-style: italic;">Kurs "Innowacje społeczne i Design Thinking" · 5 dni · 2026</p>\n' +
+'</footer>\n\n' +
+'</div>\n' +
+'</body>\n' +
+'</html>';
+}
+
+// === POBIERANIE PLIKU index.html ===
+function downloadHTML() {
+  // Walidacja: imię i tytuł wymagane
+  if (!state.imie || !state.tytul) {
+    alert('Wypełnij przynajmniej imię i tytuł projektu przed pobraniem.');
+    showTab('formularz');
+    return;
+  }
+
+  const html = generateHTML();
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+
+  // Tworzymy tymczasowy element <a> i klikamy go programatycznie
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'index.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>
